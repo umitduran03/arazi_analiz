@@ -1,0 +1,194 @@
+@import "tailwindcss";
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-background: #f8fafc;
+  /* slate-50 background for airy feel */
+  --color-surface: rgba(255, 255, 255, 0.75);
+  /* White glassmorphism */
+  --color-primary: #2563eb;
+  /* Mapbox blue / blue-600 */
+  --color-border: #e2e8f0;
+  /* slate-200 */
+  --color-foreground: #0f172a;
+  /* slate-900 sharp text */
+  --color-muted: #64748b;
+  /* slate-500 secondary text */
+}
+
+@layer base {
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  input[type=range] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+  }
+
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    cursor: pointer;
+  }
+}
+
+.mapboxgl-map {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* macOS Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.7);
+}
+
+/* Mapbox UI overrides for clean glassmorphism aesthetics */
+.mapboxgl-ctrl-geocoder {
+  background-color: var(--color-surface) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+}
+
+.dark .mapboxgl-ctrl-geocoder {
+  background-color: rgba(30, 41, 59, 0.8) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.mapboxgl-ctrl-geocoder--input {
+  color: var(--color-foreground) !important;
+}
+
+.dark .mapboxgl-ctrl-geocoder--input {
+  color: #fff !important;
+}
+
+.mapboxgl-ctrl-geocoder--icon {
+  fill: var(--color-muted) !important;
+}
+
+.dark .mapboxgl-ctrl-geocoder--icon {
+  fill: #94a3b8 !important;
+  /* slate-400 */
+}
+
+.mapboxgl-ctrl-geocoder .mapboxgl-ctrl-geocoder--pin-right>* {
+  background-color: transparent !important;
+}
+
+.mapboxgl-ctrl-group {
+  background-color: var(--color-surface) !important;
+  backdrop-filter: blur(16px) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: 14px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06) !important;
+}
+
+.dark .mapboxgl-ctrl-group {
+  background-color: rgba(30, 41, 59, 0.8) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3) !important;
+}
+
+.mapboxgl-ctrl-group button {
+  border-top: 1px solid var(--color-border) !important;
+}
+
+.dark .mapboxgl-ctrl-group button {
+  border-top-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Icons inside the controls need filtering for dark mode */
+.mapboxgl-ctrl-icon {
+  opacity: 0.7;
+}
+
+.dark .mapboxgl-ctrl-icon {
+  filter: invert(1);
+}
+
+.mapboxgl-ctrl-icon:hover {
+  opacity: 1;
+}
+
+.mapboxgl-popup-content {
+  background-color: var(--color-surface) !important;
+  backdrop-filter: blur(16px) !important;
+  color: var(--color-foreground) !important;
+  border: 1px solid var(--color-border);
+  border-radius: 14px !important;
+  padding: 1rem !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08) !important;
+}
+
+.dark .mapboxgl-popup-content {
+  background-color: rgba(30, 41, 59, 0.8) !important;
+  color: #fff !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.mapboxgl-popup-close-button:hover {
+  background-color: transparent !important;
+  color: var(--color-foreground) !important;
+}
+
+/* Geocoder Suggestions Dropdown for Dark Mode */
+.dark .mapboxgl-ctrl-geocoder .suggestions {
+  background-color: rgba(30, 41, 59, 0.95) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+}
+
+.dark .mapboxgl-ctrl-geocoder .suggestions>li>a {
+  color: #fff !important;
+}
+
+.dark .mapboxgl-ctrl-geocoder .suggestions>li>a:hover,
+.dark .mapboxgl-ctrl-geocoder .suggestions>.active>a {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.dark .mapboxgl-ctrl-geocoder .suggestions>li>a .mapboxgl-ctrl-geocoder--suggestion-title {
+  color: #f8fafc !important;
+}
+
+.dark .mapboxgl-ctrl-geocoder .suggestions>li>a .mapboxgl-ctrl-geocoder--suggestion-address {
+  color: #94a3b8 !important;
+}
